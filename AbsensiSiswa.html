@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>AbsenMudah — SMA Muhammadiyah 10 GKB Gresik</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      background: radial-gradient(circle at 0% 0%, #f8fafc 0%, #eef2ff 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #0f172a;
+    }
+
+    /* Container utama dengan efek glass */
+    .app-container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 48px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.5);
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Header modern dengan gradient dan blur */
+    .card-header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      padding: 32px 28px 28px 28px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -20%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .card-header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #fff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-header p {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      font-weight: 500;
+    }
+
+    /* Content area */
+    .card-content {
+      padding: 32px 24px 36px;
+    }
+
+    /* Floating label style */
+    .input-group {
+      margin-bottom: 24px;
+    }
+
+    .input-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 28px;
+      background: #ffffff;
+      transition: all 0.2s ease;
+      font-weight: 500;
+      color: #0f172a;
+      font-family: inherit;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+      transform: scale(1.01);
+    }
+
+    /* Tombol Login modern */
+    .btn-login {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      border: none;
+      width: 100%;
+      padding: 16px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .btn-login:active {
+      transform: scale(0.97);
+      box-shadow: 0 4px 12px -4px rgba(59, 130, 246, 0.5);
+    }
+
+    /* Dashboard cards */
+    .dashboard {
+      margin-top: 0;
+    }
+
+    .user-greeting {
+      background: linear-gradient(135deg, #f1f5f9 0%, #ffffff 100%);
+      padding: 18px 20px;
+      border-radius: 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .user-greeting span:first-child {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Attendance Card Modern */
+    .attendance-card {
+      background: white;
+      border-radius: 36px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(203, 213, 225, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .attendance-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .attendance-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1e293b;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #eef2ff;
+    }
+
+    /* Info rows dengan desain card micro */
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 24px;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .info-label {
+      width: 100px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #64748b;
+      letter-spacing: 0.3px;
+    }
+
+    .info-value {
+      flex: 1;
+      font-weight: 600;
+      color: #0f172a;
+      word-break: break-word;
+      font-size: 0.85rem;
+    }
+
+    /* Button group clock */
+    .clock-buttons {
+      display: flex;
+      gap: 14px;
+      margin-top: 24px;
+      margin-bottom: 20px;
+    }
+
+    .btn-clock {
+      flex: 1;
+      padding: 16px 12px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-clock-in {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      box-shadow: 0 6px 14px -6px rgba(16, 185, 129, 0.5);
+    }
+
+    .btn-clock-out {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: white;
+      box-shadow: 0 6px 14px -6px rgba(249, 115, 22, 0.5);
+    }
+
+    .btn-clock:active {
+      transform: scale(0.95);
+    }
+
+    /* Location box modern */
+    .location-box {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #fefce8, #fef9c3);
+      border-radius: 28px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #854d0e;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      border: 1px solid #fde047;
+    }
+
+    .btn-manual-loc {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: white;
+      transition: all 0.2s;
+    }
+
+    .btn-manual-loc:active {
+      transform: scale(0.95);
+    }
+
+    /* Logout button */
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1.5px solid rgba(239, 68, 68, 0.3);
+      padding: 14px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ef4444;
+      margin-top: 16px;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: white;
+    }
+
+    .btn-logout:active {
+      transform: scale(0.97);
+      background: #fef2f2;
+    }
+
+    /* Info card */
+    .info-card {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      border-radius: 24px;
+      padding: 16px;
+      margin-top: 16px;
+      border-left: 4px solid #3b82f6;
+    }
+
+    footer {
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 18px;
+      color: #64748b;
+      background: #f1f5f9;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Animasi smooth untuk semua interaksi */
+    button, .btn-clock, .btn-login, .btn-logout, .btn-manual-loc {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dashboard, .attendance-card {
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    /* Responsif touch friendly */
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+      .card-content {
+        padding: 24px 20px 28px;
+      }
+      .btn-clock {
+        padding: 14px 10px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container" id="appRoot">
+  <div class="card-header">
+    <h1>✨ AbsenMudah</h1>
+    <p>SMA Muhammadiyah 10 GKB Gresik · Digital Attendance</p>
+  </div>
+  <div class="card-content" id="dynamicContent"></div>
+  <footer>⚡ Modern Attendance | Real-time Location | Secure</footer>
+</div>
+
+<script>
+  // ========== DAFTAR NAMA SISWA (25 Nama) ==========
+  const daftarSiswa = [
+    "Achmad Nabhan Ubaidillah",
+    "Achmad Putra Rizky",
+    "Ahmad Harits Al Mahibi",
+    "Akhdan Dzaki Dzulhanan",
+    "Akhmad Abebyhole Budihanz Indrianto",
+    "Annisa Nur Wardhani",
+    "Atiqa Mahdia Batul",
+    "Belqis Alifia Putri",
+    "Devanno Pradana Putra Trissiyan",
+    "Elvan Jauhar Mumtaz",
+    "Eyzar Rakhazudy Syahrazade Muhammad",
+    "Fauzan Rosyidi",
+    "Kayla Milanesia Kaelani",
+    "Kayshan Nawfal Ali",
+    "Khalisya Qisma Azzalea",
+    "Khansa Carissa Fatin",
+    "M. Rifky Apratama",
+    "Muhammad Naufal Jindan",
+    "Nida Ulhaq Nur Syifa",
+    "Nuhla Atika",
+    "Nur Alisa",
+    "Rakha Putra Arkananta",
+    "Thalia Valeria Zen",
+    "Zakiyah Maulidatur Rohmah",
+    "Zidan Aqil Abde"
+  ];
+
+  // Untuk keperluan ID dan backup, kita tetap simpan array nama
+  const alphabet = daftarSiswa; // gunakan array nama langsung
+  
+  let attendanceRecords = {};
+  let activeUser = null;
+
+  // KOORDINAT SMA MUHAMMADIYAH 10 GKB GRESIK
+  const SCHOOL_COORD = {
+    lat: -7.105870,
+    lon: 112.648930,
+    name: "🏫 SMA Muhammadiyah 10 GKB Gresik",
+    address: "Jl. Mutiara Raya PPS No.95, Tebalo, Suci, Kec. Manyar, Kab. Gresik, Jawa Timur 61151"
+  };
+  
+  let lastKnownLocation = { 
+    lat: SCHOOL_COORD.lat, 
+    lon: SCHOOL_COORD.lon, 
+    manual: true, 
+    text: `📍 ${SCHOOL_COORD.name}`
+  };
+
+  function getEmptyRecord() {
+    return { clockIn: null, clockOut: null, locationAtIn: null, locationAtOut: null };
+  }
+  
+  function ensureUserRecord(user) {
+    if (!attendanceRecords[user]) attendanceRecords[user] = getEmptyRecord();
+  }
+
+  function getFormattedTimestamp() {
+    const now = new Date();
+    const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const hariTanggal = now.toLocaleDateString('id-ID', optionsDate);
+    const jam = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    return { fullDateTime: `${hariTanggal} · ${jam}`, dateOnly: hariTanggal, timeOnly: jam };
+  }
+
+  function requestLocationPermission() {
+    return new Promise((resolve) => {
+      if (!navigator.geolocation) {
+        resolve({ success: false, message: "Browser tidak support GPS" });
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude, accuracy } = position;
+          lastKnownLocation = {
+            lat: latitude, lon: longitude, manual: false,
+            text: `📍 ${latitude.toFixed(5)}, ${longitude.toFixed(5)} (GPS ±${Math.round(accuracy)}m)`
+          };
+          resolve({ success: true, location: lastKnownLocation });
+        },
+        (error) => {
+          resolve({ success: false, message: "Izin lokasi ditolak, menggunakan lokasi sekolah" });
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+  }
+
+  async function captureLocationForAbsen() {
+    if (navigator.geolocation) {
+      try {
+        const pos = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 7000 });
+        });
+        const { latitude, longitude, accuracy } = pos;
+        const freshLoc = {
+          lat: latitude, lon: longitude, manual: false,
+          text: `📍 ${latitude.toFixed(5)}, ${longitude.toFixed(5)} (GPS ±${Math.round(accuracy)}m)`
+        };
+        lastKnownLocation = freshLoc;
+        return freshLoc;
+      } catch (err) {
+        return lastKnownLocation;
+      }
+    }
+    return lastKnownLocation;
+  }
+
+  function setManualLocation() {
+    lastKnownLocation = { 
+      lat: SCHOOL_COORD.lat, 
+      lon: SCHOOL_COORD.lon, 
+      manual: true, 
+      text: `📍 ${SCHOOL_COORD.name}`
+    };
+    alert(`📍 Lokasi diatur ke:\n${SCHOOL_COORD.name}`);
+    if (activeUser) renderDashboard();
+  }
+
+  async function handleClockIn() {
+    if (!activeUser) { alert("Sesi habis"); renderLoginScreen(); return; }
+    ensureUserRecord(activeUser);
+    const rec = attendanceRecords[activeUser];
+    if (rec.clockIn) { alert(`✅ Anda sudah Clock In pada ${rec.clockIn.fullDateTime}`); renderDashboard(); return; }
+
+    const loc = await captureLocationForAbsen();
+    const timestamp = getFormattedTimestamp();
+    rec.clockIn = { fullDateTime: timestamp.fullDateTime, date: timestamp.dateOnly, time: timestamp.timeOnly };
+    rec.locationAtIn = loc.text;
+
+    alert(`✅ CLOCK IN Berhasil!\n${activeUser}\n📅 ${timestamp.fullDateTime}\n${loc.text}`);
+    renderDashboard();
+  }
+
+  async function handleClockOut() {
+    if (!activeUser) { alert("Login dulu"); return; }
+    ensureUserRecord(activeUser);
+    const rec = attendanceRecords[activeUser];
+    if (!rec.clockIn) { alert("⚠️ Harus Clock In terlebih dahulu!"); return; }
+    if (rec.clockOut) { alert(`🏁 Anda sudah Clock Out pada ${rec.clockOut.fullDateTime}`); renderDashboard(); return; }
+
+    const loc = await captureLocationForAbsen();
+    const timestamp = getFormattedTimestamp();
+    rec.clockOut = { fullDateTime: timestamp.fullDateTime, date: timestamp.dateOnly, time: timestamp.timeOnly };
+    rec.locationAtOut = loc.text;
+
+    alert(`🏁 CLOCK OUT Berhasil!\n${activeUser}\n📅 ${timestamp.fullDateTime}\n${loc.text}`);
+    renderDashboard();
+  }
+
+  function renderDashboard() {
+    if (!activeUser) { renderLoginScreen(); return; }
+    const container = document.getElementById('dynamicContent');
+    ensureUserRecord(activeUser);
+    const rec = attendanceRecords[activeUser];
+    const clockInDisplay = rec.clockIn ? rec.clockIn.fullDateTime : "Belum absen masuk";
+    const clockOutDisplay = rec.clockOut ? rec.clockOut.fullDateTime : "Belum absen pulang";
+    const locInDisplay = rec.locationAtIn || "-";
+    const locOutDisplay = rec.locationAtOut || "-";
+
+    const html = `
+      <div class="dashboard">
+        <div class="user-greeting">
+          <span>👋 Selamat datang, <strong>${activeUser}</strong></span>
+          <span class="badge">⭐ Siswa Aktif</span>
+        </div>
+        <div class="attendance-card">
+          <div class="attendance-title">
+            📋 Kehadiran Hari Ini
+          </div>
+          <div class="info-row">
+            <div class="info-label">✅ Clock In</div>
+            <div class="info-value">${clockInDisplay}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">📍 Lokasi Masuk</div>
+            <div class="info-value">${locInDisplay}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">🏁 Clock Out</div>
+            <div class="info-value">${clockOutDisplay}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">📍 Lokasi Pulang</div>
+            <div class="info-value">${locOutDisplay}</div>
+          </div>
+          <div class="clock-buttons">
+            <button class="btn-clock btn-clock-in" id="clockInBtn">📥 Clock In</button>
+            <button class="btn-clock btn-clock-out" id="clockOutBtn">📤 Clock Out</button>
+          </div>
+          <div class="location-box">
+            <span>🛰️ ${lastKnownLocation.text}</span>
+            <button class="btn-manual-loc" id="manualLocBtn">🏫 Lokasi Sekolah</button>
+          </div>
+          <div class="info-card">
+            📌 <strong>${SCHOOL_COORD.name}</strong><br>
+            ${SCHOOL_COORD.address}
+          </div>
+        </div>
+        <button class="btn-logout" id="logoutBtn">🚪 Logout & Ganti Akun</button>
+      </div>
+    `;
+    container.innerHTML = html;
+    document.getElementById('clockInBtn')?.addEventListener('click', handleClockIn);
+    document.getElementById('clockOutBtn')?.addEventListener('click', handleClockOut);
+    document.getElementById('logoutBtn')?.addEventListener('click', () => { activeUser = null; renderLoginScreen(); });
+    document.getElementById('manualLocBtn')?.addEventListener('click', setManualLocation);
+  }
+
+  function renderLoginScreen() {
+    const container = document.getElementById('dynamicContent');
+    let options = '<option value="" disabled selected>📋 Pilih Nama Siswa</option>';
+    // Looping daftar siswa (25 nama)
+    daftarSiswa.forEach(nama => {
+      options += `<option value="${nama}">${nama}</option>`;
+    });
+    
+    const loginHtml = `
+      <div>
+        <div class="input-group">
+          <label>👤 Nama Lengkap Siswa</label>
+          <select id="userSelect">${options}</select>
+        </div>
+        <div class="input-group">
+          <label>🔒 Password (Default: 123456)</label>
+          <input type="password" id="passwordInput" value="123456" placeholder="Masukkan password">
+        </div>
+        <button class="btn-login" id="loginBtn">
+          🔐 Masuk ke Dashboard
+        </button>
+        <div class="info-card">
+          💡 <strong>Info Login</strong><br>
+          • Pilih nama dari daftar siswa<br>
+          • Password: <strong>123456</strong> (semua sama)<br>
+          • Lokasi otomatis menggunakan GPS atau klik tombol "Lokasi Sekolah"<br>
+          • Total siswa: <strong>${daftarSiswa.length} orang</strong>
+        </div>
+      </div>
+    `;
+    container.innerHTML = loginHtml;
+    document.getElementById('loginBtn')?.addEventListener('click', () => {
+      const selected = document.getElementById('userSelect').value;
+      const pwd = document.getElementById('passwordInput').value;
+      if (!selected || selected === "") { alert("Pilih nama siswa terlebih dahulu!"); return; }
+      if (pwd !== "123456") { alert("Password salah! Gunakan: 123456"); return; }
+      activeUser = selected;
+      ensureUserRecord(activeUser);
+      renderDashboard();
+    });
+  }
+
+  async function initApp() {
+    renderLoginScreen();
+    await requestLocationPermission();
+  }
+  initApp();
+</script>
+</body>
+</html>
